@@ -1,14 +1,14 @@
-﻿using System;
+
+using System;
 
 namespace HospitalSystem.src
 {
     public class MyQueue<T>
     {
-        // Private internal node links to maintain encapsulation
+        
         private Node<T> front;
         private Node<T> rear;
 
-        // Public property to track the number of items
         public int Count { get; private set; }
 
         public MyQueue()
@@ -17,14 +17,13 @@ namespace HospitalSystem.src
             rear = null;
             Count = 0;
         }
-
-        // Checks if the queue is empty
+        
         public bool IsEmpty()
         {
             return front == null;
         }
 
-        // Enqueue: Adds an item to the rear of the queue (FIFO)
+        
         public void Enqueue(T item)
         {
             Node<T> newNode = new Node<T>(item);
@@ -42,7 +41,6 @@ namespace HospitalSystem.src
             Count++;
         }
 
-        // Dequeue: Removes and returns the item from the front of the queue
         public T Dequeue()
         {
             if (IsEmpty())
@@ -53,7 +51,6 @@ namespace HospitalSystem.src
             T value = front.Data;
             front = front.Next;
 
-            // If front becomes null, rear must also be null (queue is empty)
             if (front == null)
             {
                 rear = null;
@@ -63,7 +60,6 @@ namespace HospitalSystem.src
             return value;
         }
 
-        // Peek: Views the item at the front without removing it
         public T Peek()
         {
             if (IsEmpty())
